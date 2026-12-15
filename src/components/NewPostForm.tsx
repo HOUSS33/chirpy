@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
+import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
@@ -44,27 +45,27 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
 
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <label htmlFor="new-post" className="sr-only">
-        Votre message
-      </label>
-      <textarea
+      <Field
         id="new-post"
-        className="post-form__textarea"
-        placeholder="Quoi de neuf ?"
-        value={content}
-        onChange={(e) => {
-          setContent(e.target.value);
-          setError(null); // l'utilisateur recommence à taper
-        }}
-        onKeyDown={handleKeyDown}
-        aria-invalid={error !== null}
-        aria-describedby={error !== null ? "new-post-error" : undefined}
-      />
-      {error !== null && (
-        <p id="new-post-error" className="field__error" role="alert">
-          {error}
-        </p>
-      )}
+        label="Votre message"
+        hideLabel
+        hint={`${MAX_POST_LENGTH} caractères maximum · Ctrl + Entrée pour publier`}
+        error={error}
+      >
+        <textarea
+          id="new-post"
+          className="post-form__textarea"
+          placeholder="Quoi de neuf ?"
+          value={content}
+          onChange={(e) => {
+            setContent(e.target.value);
+            setError(null); // l'utilisateur recommence à taper
+          }}
+          onKeyDown={handleKeyDown}
+          aria-invalid={error !== null}
+          aria-describedby={error !== null ? "new-post-error" : "new-post-hint"}
+        />
+      </Field>
       <div className="post-form__footer">
         <span className={`post-form__counter ${counterClass}`}>{remaining}</span>
         <button type="submit" className="btn btn--primary" disabled={content.trim() === ""}>
