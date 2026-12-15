@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Feed } from "./components/Feed";
+import { FeedToolbar } from "./components/FeedToolbar";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
@@ -10,6 +11,11 @@ import type { Post } from "./types";
 function App() {
   // État levé : App est l'unique propriétaire de la liste des posts.
   const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [query, setQuery] = useState("");
+
+  // Valeurs dérivées : recalculées à chaque rendu, jamais stockées.
+  const search = query.trim().toLowerCase();
+  const visiblePosts = posts.filter((p) => p.content.toLowerCase().includes(search));
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -42,7 +48,16 @@ function App() {
   return (
     <Layout header={<Header />} sidebar={<SuggestionList users={users} />}>
       <NewPostForm onCreate={handleCreate} />
-      <Feed posts={posts} onToggleLike={toggleLike} />
+      <FeedToolbar query={query} onQueryChange={setQuery} />
+      <Feed
+        posts={visiblePosts}
+        onToggleLike={toggleLike}
+        emptyMessage={
+          search !== "" ? (
+            <p className="feed-empty__title">Aucun post ne contient « {query.trim()} »</p>
+          ) : undefined
+        }
+      />
     </Layout>
   );
 }

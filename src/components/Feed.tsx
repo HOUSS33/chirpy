@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Post } from "../types";
 import { PostCard } from "./PostCard";
 import "./Feed.css";
@@ -5,15 +6,20 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   onToggleLike: (postId: string) => void;
+  emptyMessage?: ReactNode; // message personnalisé (ex. aucun résultat de recherche)
 }
 
-export function Feed({ posts, onToggleLike }: FeedProps) {
+export function Feed({ posts, onToggleLike, emptyMessage }: FeedProps) {
   // Return anticipé : le cas particulier d'abord.
   if (posts.length === 0) {
     return (
       <div className="feed-empty">
-        <p className="feed-empty__title">Aucun post pour l'instant</p>
-        <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
+        {emptyMessage ?? (
+          <>
+            <p className="feed-empty__title">Aucun post pour l'instant</p>
+            <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
+          </>
+        )}
       </div>
     );
   }

@@ -26,6 +26,9 @@
 .layout__main {
   grid-area: main;
   min-width: 0; /* évite qu'un mot très long élargisse la colonne */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* formulaire, barre d'outils et fil empilés */
 }
 
 .layout__sidebar {
