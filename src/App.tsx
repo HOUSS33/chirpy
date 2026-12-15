@@ -6,16 +6,24 @@ import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { SuggestionList } from "./components/SuggestionList";
 import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
+import type { Post, SortMode } from "./types";
 
 function App() {
   // État levé : App est l'unique propriétaire de la liste des posts.
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortMode>("recent");
 
   // Valeurs dérivées : recalculées à chaque rendu, jamais stockées.
   const search = query.trim().toLowerCase();
-  const visiblePosts = posts.filter((p) => p.content.toLowerCase().includes(search));
+  // toSorted() renvoie un nouveau tableau : l'état posts n'est jamais muté.
+  const visiblePosts = posts
+    .filter((p) => p.content.toLowerCase().includes(search))
+    .toSorted((a, b) =>
+      sort === "popular"
+        ? b.likes - a.likes
+        : new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -48,7 +56,7 @@ function App() {
   return (
     <Layout header={<Header />} sidebar={<SuggestionList users={users} />}>
       <NewPostForm onCreate={handleCreate} />
-      <FeedToolbar query={query} onQueryChange={setQuery} />
+      <FeedToolbar query={query} onQueryChange={setQuery} sort={sort} onSortChange={setSort} />
       <Feed
         posts={visiblePosts}
         onToggleLike={toggleLike}

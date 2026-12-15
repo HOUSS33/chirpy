@@ -30,3 +30,5 @@ export interface ImagePost extends BasePost {
 // Union discriminée sur `kind` : TypeScript refuse post.imageUrl
 // tant qu'on n'a pas vérifié que post.kind === "image".
 export type Post = TextPost | ImagePost;
+
+export type SortMode = "recent" | "popular";
