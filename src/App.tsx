@@ -45,6 +45,10 @@ function App() {
     );
   }
 
+  function deletePost(postId: string) {
+    setPosts((prev) => prev.filter((p) => p.id !== postId)); // nouveau tableau
+  }
+
   function toggleFollow(userId: string) {
     setFollowedIds((prev) =>
       prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
@@ -81,6 +85,8 @@ function App() {
       <Feed
         posts={visiblePosts}
         onToggleLike={toggleLike}
+        currentUserId={currentUser.id}
+        onDelete={deletePost}
         emptyMessage={
           search !== "" ? (
             <p className="feed-empty__title">Aucun post ne contient « {query.trim()} »</p>

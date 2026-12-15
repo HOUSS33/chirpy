@@ -41,3 +41,13 @@
     transform: scale(1.25);
   }
 }
+
+/* Supprimer (C5) : poussé à droite, rouge au survol */
+.post-actions__btn--danger {
+  margin-left: auto;
+}
+
+.post-actions__btn--danger:hover {
+  background: transparent;
+  color: var(--c-error);
+}

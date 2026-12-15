@@ -8,10 +8,11 @@ import "./PostCard.css";
 interface PostCardProps {
   post: Post;
   onToggleLike: () => void;
+  onDelete?: () => void;
 }
 
 // PostCard reçoit l'objet entier ; chaque sous-composant ne reçoit que ce qu'il utilise.
-export function PostCard({ post, onToggleLike }: PostCardProps) {
+export function PostCard({ post, onToggleLike, onDelete }: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
@@ -23,6 +24,7 @@ export function PostCard({ post, onToggleLike }: PostCardProps) {
         comments={post.comments}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
+        onDelete={onDelete}
       />
     </article>
   );

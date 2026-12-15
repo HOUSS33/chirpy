@@ -6,10 +6,12 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   onToggleLike: (postId: string) => void;
+  currentUserId: string;
+  onDelete: (postId: string) => void;
   emptyMessage?: ReactNode; // message personnalisé (ex. aucun résultat de recherche)
 }
 
-export function Feed({ posts, onToggleLike, emptyMessage }: FeedProps) {
+export function Feed({ posts, onToggleLike, currentUserId, onDelete, emptyMessage }: FeedProps) {
   // Return anticipé : le cas particulier d'abord.
   if (posts.length === 0) {
     return (
@@ -28,7 +30,13 @@ export function Feed({ posts, onToggleLike, emptyMessage }: FeedProps) {
     <section className="feed" aria-label="Fil d'actualité">
       {posts.map((post) => (
         // Chaque PostCard n'a pas besoin de connaître son id : Feed le lui ajoute.
-        <PostCard key={post.id} post={post} onToggleLike={() => onToggleLike(post.id)} />
+        <PostCard
+          key={post.id}
+          post={post}
+          onToggleLike={() => onToggleLike(post.id)}
+          // Rendu conditionnel : « Supprimer » seulement sur ses propres posts.
+          onDelete={post.author.id === currentUserId ? () => onDelete(post.id) : undefined}
+        />
       ))}
     </section>
   );
