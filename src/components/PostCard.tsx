@@ -2,6 +2,7 @@ import type { Post } from "../types";
 import { PostActions } from "./PostActions";
 import { PostBody } from "./PostBody";
 import { PostHeader } from "./PostHeader";
+import { PostImage } from "./PostImage";
 
 interface PostCardProps {
   post: Post;
@@ -13,6 +14,8 @@ export function PostCard({ post }: PostCardProps) {
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostBody content={post.content} />
+      {/* Ici TypeScript sait que post est un ImagePost : imageUrl est accessible. */}
+      {post.kind === "image" && <PostImage src={post.imageUrl} alt={post.imageAlt} />}
       <PostActions likes={post.likes} comments={post.comments} />
     </article>
   );

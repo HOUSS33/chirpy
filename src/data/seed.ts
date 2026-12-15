@@ -37,6 +37,7 @@ export const users: User[] = [alice, bob, yasmine, houss];
 // Du plus récent au plus ancien, comme un vrai fil d'actualité.
 export const posts: Post[] = [
   {
+    kind: "text",
     id: "p-5",
     author: houss,
     content: "npm run build passe du premier coup. Suspect.",
@@ -45,14 +46,18 @@ export const posts: Post[] = [
     comments: 2,
   },
   {
+    kind: "image",
     id: "p-4",
     author: yasmine,
-    content: "Un composant, une responsabilité. Le reste, c'est de la composition.",
+    content: "Nouvelle maquette du fil : des cartes, de l'air, et c'est tout.",
+    imageUrl: "/images/maquette-chirpy.svg",
+    imageAlt: "Maquette de Chirpy : trois cartes de posts empilées à côté d'une barre latérale.",
     createdAt: "2026-12-15T11:05:00Z",
     likes: 18,
     comments: 4,
   },
   {
+    kind: "text",
     id: "p-3",
     author: alice,
     content: "Rappel : une key stable, jamais l'index.",
@@ -61,6 +66,7 @@ export const posts: Post[] = [
     comments: 1,
   },
   {
+    kind: "text",
     id: "p-2",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
@@ -69,6 +75,7 @@ export const posts: Post[] = [
     comments: 0,
   },
   {
+    kind: "text",
     id: "p-1",
     author: alice,
     content: "Premier post sur Chirpy !",
