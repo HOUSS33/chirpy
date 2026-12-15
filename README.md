@@ -28,3 +28,16 @@ npm run lint
 - C4 état vide de `Feed` (return anticipé).
 - C5 `Post` = union discriminée `TextPost | ImagePost` sur `kind`, composant `PostImage` ajouté.
 - C6 styles : tokens et mode sombre dans `index.css`, une feuille par composant.
+
+## TP2 — ce qui est fait
+
+- Zod installé, kit de styles complété (`NewPostForm.css`, `FeedToolbar.css`).
+- `Post` gagne `likedByMe`, `seed.ts` exporte `currentUser`.
+- `src/exercices/2-1.tsx` à `2-9.ts` : exercices courts (setter fonctionnel, mutation, état dérivé, FormData, `&&` et 0, `key`, lever l'état, schéma Zod).
+- Partie 3 : `posts` levé en état dans `App`, like immuable (`map` + spread), `schemas/post.ts`, `NewPostForm` contrôlé et validé par Zod, création en tête du fil.
+- C1 recherche (un seul état `query`, liste filtrée calculée, insensible à la casse).
+- C2 tri `SortMode = "recent" | "popular"` avec `toSorted()` ; recherche et tri se combinent.
+- C3 abonnements : `followedIds: string[]` dans `App`, « Vous suivez N comptes » dérivé, `aria-pressed`.
+- C4 `Ctrl/Cmd + Entrée` publie via la même fonction `submit()`.
+- C5 « Supprimer » uniquement sur les posts de `currentUser`, `filter` dans `App`.
+- C6 composant `Field` (label, `children`, `hint`, `error` avec `role="alert"`), utilisé par `NewPostForm`.
