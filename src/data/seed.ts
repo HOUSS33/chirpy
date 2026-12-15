@@ -34,6 +34,9 @@ const houss: User = {
 
 export const users: User[] = [alice, bob, yasmine, houss];
 
+// Utilisateur connecté, en dur jusqu'au jour 4.
+export const currentUser: User = houss;
+
 // Du plus récent au plus ancien, comme un vrai fil d'actualité.
 export const posts: Post[] = [
   {
@@ -44,6 +47,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-15T14:20:00Z",
     likes: 9,
     comments: 2,
+    likedByMe: false,
   },
   {
     kind: "image",
@@ -55,6 +59,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-15T11:05:00Z",
     likes: 18,
     comments: 4,
+    likedByMe: true,
   },
   {
     kind: "text",
@@ -64,6 +69,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T17:45:00Z",
     likes: 25,
     comments: 1,
+    likedByMe: true,
   },
   {
     kind: "text",
@@ -73,6 +79,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
     comments: 0,
+    likedByMe: false,
   },
   {
     kind: "text",
@@ -82,5 +89,6 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T08:30:00Z",
     likes: 42,
     comments: 3,
+    likedByMe: false,
   },
 ];
