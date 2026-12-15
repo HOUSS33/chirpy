@@ -4,13 +4,20 @@ import "./PostActions.css";
 interface PostActionsProps {
   likes: number;
   comments: number;
+  liked: boolean;
+  onToggleLike: () => void;
 }
 
-// Les boutons ne font rien pour l'instant : ils deviendront cliquables au jour 2.
-export function PostActions({ likes, comments }: PostActionsProps) {
+export function PostActions({ likes, comments, liked, onToggleLike }: PostActionsProps) {
   return (
     <div className="post-actions">
-      <button type="button" className="post-actions__btn" aria-label={`${likes} j'aime`}>
+      <button
+        type="button"
+        className="post-actions__btn"
+        aria-pressed={liked}
+        aria-label={`${likes} j'aime`}
+        onClick={onToggleLike}
+      >
         <HeartIcon />
         <span>{likes}</span>
       </button>
