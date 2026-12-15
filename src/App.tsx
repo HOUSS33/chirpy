@@ -13,6 +13,12 @@ function App() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("recent");
+  // Lu par Header, modifié par les suggestions : l'état vit dans leur ancêtre commun.
+  // On stocke des identifiants, pas des copies d'objets User.
+  const [followedIds, setFollowedIds] = useState<string[]>([]);
+
+  const followingCount = followedIds.length; // dérivé
+  const suggestions = users.filter((u) => u.id !== currentUser.id);
 
   // Valeurs dérivées : recalculées à chaque rendu, jamais stockées.
   const search = query.trim().toLowerCase();
@@ -39,6 +45,12 @@ function App() {
     );
   }
 
+  function toggleFollow(userId: string) {
+    setFollowedIds((prev) =>
+      prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
+    );
+  }
+
   function handleCreate(content: string) {
     const newPost: Post = {
       kind: "text",
@@ -54,7 +66,16 @@ function App() {
   }
 
   return (
-    <Layout header={<Header />} sidebar={<SuggestionList users={users} />}>
+    <Layout
+      header={<Header followingCount={followingCount} />}
+      sidebar={
+        <SuggestionList
+          users={suggestions}
+          followedIds={followedIds}
+          onToggleFollow={toggleFollow}
+        />
+      }
+    >
       <NewPostForm onCreate={handleCreate} />
       <FeedToolbar query={query} onQueryChange={setQuery} sort={sort} onSortChange={setSort} />
       <Feed
