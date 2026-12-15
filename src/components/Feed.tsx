@@ -1,5 +1,6 @@
 import type { Post } from "../types";
 import { PostCard } from "./PostCard";
+import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];

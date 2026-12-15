@@ -1,0 +1,15 @@
+.avatar {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--c-accent-soft);
+}
+
+.avatar--initials {
+  display: inline-grid;
+  place-items: center;
+  color: var(--c-accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+}

@@ -1,3 +1,6 @@
+import { CommentIcon, HeartIcon } from "./icons";
+import "./PostActions.css";
+
 interface PostActionsProps {
   likes: number;
   comments: number;
@@ -8,10 +11,12 @@ export function PostActions({ likes, comments }: PostActionsProps) {
   return (
     <div className="post-actions">
       <button type="button" className="post-actions__btn" aria-label={`${likes} j'aime`}>
-        ♥ {likes}
+        <HeartIcon />
+        <span>{likes}</span>
       </button>
       <button type="button" className="post-actions__btn" aria-label={`${comments} commentaires`}>
-        💬 {comments}
+        <CommentIcon />
+        <span>{comments}</span>
       </button>
     </div>
   );
