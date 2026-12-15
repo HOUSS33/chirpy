@@ -1,0 +1,81 @@
+/* Formulaire de création d'un post (jour 2) */
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.post-form__textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+  resize: vertical;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.post-form__textarea:focus {
+  border-color: var(--c-accent);
+}
+
+.post-form__textarea[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.post-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.post-form__hint {
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.post-form__counter {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-form__counter.is-warning {
+  color: var(--c-warning);
+  font-weight: 500;
+}
+
+.post-form__counter.is-over {
+  color: var(--c-error);
+  font-weight: 600;
+}
+
+/* Field réutilisable (C6) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.field__hint {
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.field__error {
+  font-size: 14px;
+  color: var(--c-error);
+}

@@ -1,0 +1,52 @@
+/* Barre au-dessus du fil : recherche + tri (jour 2) */
+.feed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.feed-toolbar__search {
+  flex: 1 1 220px;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+}
+
+.feed-toolbar__search:focus {
+  border-color: var(--c-accent);
+}
+
+/* Boutons bascule groupés : le bouton actif porte aria-pressed="true" */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+}
+
+.segmented__btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.segmented__btn[aria-pressed="true"] {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.feed-toolbar__count {
+  width: 100%;
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
