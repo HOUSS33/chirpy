@@ -1,13 +1,15 @@
+import { getToken } from "./auth";
+
 const API_URL = import.meta.env.VITE_API_URL;
-const DEV_TOKEN = import.meta.env.VITE_DEV_TOKEN; // temporaire : remplacé au jour 4
 
 // Le seul endroit du code qui appelle fetch.
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
+  const token = getToken(); // lu à chaque appel : suit les connexions / déconnexions
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...(DEV_TOKEN ? { Authorization: `Bearer ${DEV_TOKEN}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
