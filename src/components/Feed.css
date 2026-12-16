@@ -17,3 +17,21 @@
   font-weight: 500;
   color: var(--c-text);
 }
+
+/* Chargement et erreur du fil (jour 3) */
+.feed-status {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  color: var(--c-text-muted);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+}
+
+.feed-status--error {
+  color: var(--c-error);
+}
+
+.feed-status__retry {
+  margin-top: var(--space-3);
+}
