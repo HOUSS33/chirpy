@@ -21,6 +21,7 @@ export interface Post {
   content: string;
   createdAt: string;
   likedBy: string[];
+  bookmarkedBy: string[]; // favoris, privés à chaque utilisateur
 }
 
 export interface PostView {
@@ -30,6 +31,7 @@ export interface PostView {
   createdAt: string;
   likes: number;
   likedByMe: boolean;
+  bookmarkedByMe: boolean;
 }
 
 export interface AuthPayload {

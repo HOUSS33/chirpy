@@ -42,7 +42,7 @@ export function seed(): void {
     store.usersByUsername.set(u.username, u.id);
   }
 
-  const posts: Array<Omit<Post, "id">> = [
+  const posts: Array<Omit<Post, "id" | "bookmarkedBy">> = [
     {
       authorId: alice.id,
       content: "Premier post sur Chirpy ! 🎉",
@@ -137,7 +137,7 @@ export function seed(): void {
 
   for (const p of posts) {
     const id = crypto.randomUUID();
-    store.posts.set(id, { id, ...p });
+    store.posts.set(id, { id, ...p, bookmarkedBy: [] });
   }
 
   // eslint-disable-next-line no-console

@@ -61,6 +61,7 @@ router.post("/", optionalAuth, requireAuth, (req, res) => {
     content: parsed.data.content,
     createdAt: new Date().toISOString(),
     likedBy: [],
+    bookmarkedBy: [],
   };
   store.posts.set(post.id, post);
   res.status(201).json(toPostView(post, author, authorId));
@@ -123,6 +124,28 @@ router.post("/:id/like", optionalAuth, requireAuth, (req, res) => {
     post.likedBy.splice(idx, 1);
   } else {
     post.likedBy.push(userId);
+  }
+  res.json(toPostView(post, author, userId));
+});
+
+// Bascule : ajoute ou retire le post des favoris de l'utilisateur connecté.
+router.post("/:id/bookmark", optionalAuth, requireAuth, (req, res) => {
+  const post = store.posts.get(req.params.id);
+  if (!post) {
+    res.status(404).json({ error: "Post introuvable" });
+    return;
+  }
+  const author = store.users.get(post.authorId);
+  if (!author) {
+    res.status(500).json({ error: "Auteur manquant" });
+    return;
+  }
+  const userId = req.auth!.sub;
+  const idx = post.bookmarkedBy.indexOf(userId);
+  if (idx >= 0) {
+    post.bookmarkedBy.splice(idx, 1);
+  } else {
+    post.bookmarkedBy.push(userId);
   }
   res.json(toPostView(post, author, userId));
 });
