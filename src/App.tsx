@@ -54,9 +54,6 @@ function App() {
     toggleLike.mutate(postId);
   }
 
-  // Suppression : partie 4 (E1).
-  function handleDelete(_postId: string) {}
-
   return (
     <Layout
       header={<Header followingCount={followingCount} />}
@@ -94,7 +91,6 @@ function App() {
           posts={visiblePosts}
           onToggleLike={handleToggleLike}
           currentUserId={me?.id}
-          onDelete={handleDelete}
           emptyMessage={
             search !== "" ? (
               <p className="feed-empty__title">Aucun post ne contient « {query.trim()} »</p>

@@ -7,11 +7,10 @@ interface FeedProps {
   posts: Post[];
   onToggleLike: (postId: string) => void;
   currentUserId?: string; // undefined tant que /auth/me n'a pas répondu
-  onDelete: (postId: string) => void;
   emptyMessage?: ReactNode; // message personnalisé (ex. aucun résultat de recherche)
 }
 
-export function Feed({ posts, onToggleLike, currentUserId, onDelete, emptyMessage }: FeedProps) {
+export function Feed({ posts, onToggleLike, currentUserId, emptyMessage }: FeedProps) {
   // Return anticipé : le cas particulier d'abord.
   if (posts.length === 0) {
     return (
@@ -33,9 +32,9 @@ export function Feed({ posts, onToggleLike, currentUserId, onDelete, emptyMessag
         <PostCard
           key={post.id}
           post={post}
-          onToggleLike={() => onToggleLike(post.id)}
           // Rendu conditionnel : « Supprimer » seulement sur ses propres posts.
-          onDelete={post.author.id === currentUserId ? () => onDelete(post.id) : undefined}
+          isOwn={post.author.id === currentUserId}
+          onToggleLike={() => onToggleLike(post.id)}
         />
       ))}
     </section>

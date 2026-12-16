@@ -52,3 +52,13 @@
   overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }
 
+
+/* Erreur d'une action sur la carte (jour 3) */
+.post-card__error {
+  font-size: 14px;
+  color: var(--c-error);
+}
+
+.post-card[aria-busy="true"] {
+  opacity: 0.6;
+}

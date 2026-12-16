@@ -6,9 +6,10 @@ interface PostActionsProps {
   liked: boolean;
   onToggleLike: () => void;
   onDelete?: () => void; // fourni seulement pour les posts de l'utilisateur connecté
+  deleting?: boolean;
 }
 
-export function PostActions({ likes, liked, onToggleLike, onDelete }: PostActionsProps) {
+export function PostActions({ likes, liked, onToggleLike, onDelete, deleting = false }: PostActionsProps) {
   return (
     <div className="post-actions">
       <button
@@ -22,8 +23,13 @@ export function PostActions({ likes, liked, onToggleLike, onDelete }: PostAction
         <span>{likes}</span>
       </button>
       {onDelete && (
-        <button type="button" className="post-actions__btn post-actions__btn--danger" onClick={onDelete}>
-          Supprimer
+        <button
+          type="button"
+          className="post-actions__btn post-actions__btn--danger"
+          onClick={onDelete}
+          disabled={deleting}
+        >
+          {deleting ? "Suppression…" : "Supprimer"}
         </button>
       )}
     </div>
