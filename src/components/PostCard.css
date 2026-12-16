@@ -62,3 +62,14 @@
 .post-card[aria-busy="true"] {
   opacity: 0.6;
 }
+
+/* Mode édition (jour 3) */
+.post-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.post-editor .post-form__footer {
+  justify-content: flex-end;
+}

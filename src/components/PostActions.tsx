@@ -5,11 +5,12 @@ interface PostActionsProps {
   likes: number;
   liked: boolean;
   onToggleLike: () => void;
-  onDelete?: () => void; // fourni seulement pour les posts de l'utilisateur connecté
+  onEdit?: () => void; // fourni seulement pour les posts de l'utilisateur connecté
+  onDelete?: () => void; // idem seulement pour les posts de l'utilisateur connecté
   deleting?: boolean;
 }
 
-export function PostActions({ likes, liked, onToggleLike, onDelete, deleting = false }: PostActionsProps) {
+export function PostActions({ likes, liked, onToggleLike, onEdit, onDelete, deleting = false }: PostActionsProps) {
   return (
     <div className="post-actions">
       <button
@@ -22,6 +23,11 @@ export function PostActions({ likes, liked, onToggleLike, onDelete, deleting = f
         <HeartIcon />
         <span>{likes}</span>
       </button>
+      {onEdit && (
+        <button type="button" className="post-actions__btn post-actions__btn--push" onClick={onEdit}>
+          Modifier
+        </button>
+      )}
       {onDelete && (
         <button
           type="button"

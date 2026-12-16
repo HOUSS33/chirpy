@@ -42,9 +42,14 @@
   }
 }
 
-/* Supprimer (C5) : poussé à droite, rouge au survol */
+/* Modifier / Supprimer : poussés à droite ; Supprimer rouge au survol */
+.post-actions__btn--push,
 .post-actions__btn--danger {
   margin-left: auto;
+}
+
+.post-actions__btn--push + .post-actions__btn--danger {
+  margin-left: 0;
 }
 
 .post-actions__btn--danger:hover {
