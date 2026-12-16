@@ -47,13 +47,14 @@ npm run lint
 
 Le fil vient du backend : créations, likes, éditions, suppressions et favoris restent après F5.
 
-**Backend.** Il faut la version [`chirpy-backend`](https://github.com/HOUSS33/chirpy-backend), qui ajoute au backend du cours les routes `DELETE /posts/:id`, `PATCH /posts/:id` et `POST /posts/:id/bookmark` (voir son README).
+**Backend.** Dans `../backend/` : le backend du cours, avec en plus les routes `DELETE /posts/:id`, `PATCH /posts/:id` et `POST /posts/:id/bookmark` (voir `backend/README.md`).
 
 ```bash
-# terminal 1 — à côté du dossier chirpy
-cd ../chirpy-backend && npm install && DELAY_MS=400 npm run dev
+# terminal 1
+cd backend && npm install && DELAY_MS=400 npm run dev
 
 # terminal 2
+cd frontend && npm install
 cp .env.example .env.local   # puis coller le token d'alice dans VITE_DEV_TOKEN
 npm run dev
 ```
