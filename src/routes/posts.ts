@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { Router } from "express";
+import type { Request, Response } from "express";
 import { z } from "zod";
 import { store } from "../data/store.js";
 import { optionalAuth, requireAuth } from "../middleware/auth.js";
@@ -63,6 +64,28 @@ router.post("/", optionalAuth, requireAuth, (req, res) => {
   };
   store.posts.set(post.id, post);
   res.status(201).json(toPostView(post, author, authorId));
+});
+
+// Le post existe-t-il, et l'utilisateur connecté en est-il l'auteur ?
+// Renvoie le post, ou envoie l'erreur (404 / 403) et renvoie undefined.
+function findOwnPost(req: Request, res: Response) {
+  const post = store.posts.get(req.params.id);
+  if (!post) {
+    res.status(404).json({ error: "Post introuvable" });
+    return undefined;
+  }
+  if (post.authorId !== req.auth!.sub) {
+    res.status(403).json({ error: "Vous ne pouvez modifier que vos propres posts" });
+    return undefined;
+  }
+  return post;
+}
+
+router.delete("/:id", optionalAuth, requireAuth, (req, res) => {
+  const post = findOwnPost(req, res);
+  if (!post) return;
+  store.posts.delete(post.id);
+  res.status(204).end();
 });
 
 router.post("/:id/like", optionalAuth, requireAuth, (req, res) => {
