@@ -17,6 +17,7 @@ npm run lint
 | `main` | Projet Vite + React + TS nettoyé (TP1, partie 1) |
 | `tp1` | TP Jour 1 : JSX, composants, props — exercices A1 à A7, fil statique, C1 à C6 |
 | `tp2` | TP Jour 2 : état, événements, listes et formulaires — exercices 2.1 à 2.9, like, nouveau post, C1 à C6 |
+| `tp3` | TP Jour 3 : branchement au backend — `useEffect` puis TanStack Query, E1 à E3, bonus |
 
 ## TP1 — ce qui est fait
 
@@ -41,3 +42,30 @@ npm run lint
 - C4 `Ctrl/Cmd + Entrée` publie via la même fonction `submit()`.
 - C5 « Supprimer » uniquement sur les posts de `currentUser`, `filter` dans `App`.
 - C6 composant `Field` (label, `children`, `hint`, `error` avec `role="alert"`), utilisé par `NewPostForm`.
+
+## TP3 — ce qui est fait
+
+Le fil vient du backend : créations, likes, éditions, suppressions et favoris restent après F5.
+
+**Backend.** Il faut la version [`chirpy-backend`](https://github.com/HOUSS33/chirpy-backend), qui ajoute au backend du cours les routes `DELETE /posts/:id`, `PATCH /posts/:id` et `POST /posts/:id/bookmark` (voir son README).
+
+```bash
+# terminal 1 — à côté du dossier chirpy
+cd ../chirpy-backend && npm install && DELAY_MS=400 npm run dev
+
+# terminal 2
+cp .env.example .env.local   # puis coller le token d'alice dans VITE_DEV_TOKEN
+npm run dev
+```
+
+Le backend régénère les identifiants à chaque redémarrage : après un redémarrage, refaire le login d'alice, mettre à jour `VITE_DEV_TOKEN` et relancer `npm run dev`.
+
+- Partie 1 : `src/env.d.ts`, `src/api/client.ts` (seul `fetch` du projet), types alignés sur l'API (`author` objet, `likedByMe`, `bookmarkedByMe` ; plus d'image ni de commentaires).
+- Partie 2 : `usePosts` v1 avec `useEffect`, `AbortController` et gestion de l'`AbortError` (commit dédié).
+- Partie 3 : TanStack Query — `usePosts`, `useMe` (remplace `currentUser` du seed), `useCreatePost`, `useToggleLike`. Bouton « Envoi… » pendant la création, erreur serveur dans le `Field`, bouton « Réessayer » si le fil ne charge pas. `seed.ts` supprimé.
+- E1 `useDeletePost` : bouton seulement sur ses posts, erreur affichée sur la carte (403, 404…).
+- E2 `useUpdatePost` + `PostEditor` : édition locale à la carte, textarea contrôlée, `PostSchema`, « Annuler » sans appel serveur.
+- E3 `useToggleBookmark` : signet avec `aria-pressed`, filtre « Favoris » dérivé de `bookmarkedByMe`.
+- Bonus 1 : like optimiste (`onMutate` / `onError` / `onSettled`).
+- Bonus 3 : `src/api/auth.ts` lit le token dans `localStorage` (`chirpy.token`), avec repli sur `VITE_DEV_TOKEN`.
+- Les suggestions « Qui suivre » sont les auteurs du fil (l'API n'a pas de liste d'utilisateurs) ; les abonnements restent un état local (pas de route côté serveur).
