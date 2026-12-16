@@ -1,34 +1,22 @@
+// Types alignés sur l'API du backend (PublicUser et PostView) :
+// le backend est désormais la source de vérité.
+
 export interface User {
   id: string;
   username: string;
   displayName: string;
-  avatarUrl: string; // chaîne vide = pas d'image, on affiche les initiales
   bio: string;
+  createdAt: string; // ISO 8601
 }
 
-// Champs communs à tous les posts.
-interface BasePost {
+export interface Post {
   id: string;
-  author: User;
-  content: string; // texte du post (légende pour un post image)
-  createdAt: string; // date ISO 8601, ex. "2026-12-14T08:30:00Z"
+  author: User; // objet complet, pas un identifiant
+  content: string;
+  createdAt: string; // ISO 8601
   likes: number;
-  comments: number;
   likedByMe: boolean;
+  bookmarkedByMe: boolean;
 }
-
-export interface TextPost extends BasePost {
-  kind: "text";
-}
-
-export interface ImagePost extends BasePost {
-  kind: "image";
-  imageUrl: string;
-  imageAlt: string;
-}
-
-// Union discriminée sur `kind` : TypeScript refuse post.imageUrl
-// tant qu'on n'a pas vérifié que post.kind === "image".
-export type Post = TextPost | ImagePost;
 
 export type SortMode = "recent" | "popular";

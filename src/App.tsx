@@ -57,14 +57,13 @@ function App() {
 
   function handleCreate(content: string) {
     const newPost: Post = {
-      kind: "text",
       id: crypto.randomUUID(), // généré une fois, à la création
       author: currentUser,
       content,
       createdAt: new Date().toISOString(),
       likes: 0,
-      comments: 0,
       likedByMe: false,
+      bookmarkedByMe: false,
     };
     setPosts((prev) => [newPost, ...prev]); // en tête, sans muter
   }

@@ -52,16 +52,3 @@
   overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }
 
-/* --- PostImage (C5) --- */
-.post-card__media {
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
-}
-
-.post-card__media img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
