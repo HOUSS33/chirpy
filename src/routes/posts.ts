@@ -88,6 +88,24 @@ router.delete("/:id", optionalAuth, requireAuth, (req, res) => {
   res.status(204).end();
 });
 
+router.patch("/:id", optionalAuth, requireAuth, (req, res) => {
+  const post = findOwnPost(req, res);
+  if (!post) return;
+  // Même validation que la création.
+  const parsed = createPostSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Payload invalide" });
+    return;
+  }
+  const author = store.users.get(post.authorId);
+  if (!author) {
+    res.status(500).json({ error: "Auteur manquant" });
+    return;
+  }
+  post.content = parsed.data.content;
+  res.json(toPostView(post, author, req.auth!.sub));
+});
+
 router.post("/:id/like", optionalAuth, requireAuth, (req, res) => {
   const post = store.posts.get(req.params.id);
   if (!post) {
