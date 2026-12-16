@@ -8,8 +8,9 @@ import { SuggestionList } from "./components/SuggestionList";
 import { useCreatePost } from "./hooks/useCreatePost";
 import { useMe } from "./hooks/useMe";
 import { usePosts } from "./hooks/usePosts";
+import { useToggleBookmark } from "./hooks/useToggleBookmark";
 import { useToggleLike } from "./hooks/useToggleLike";
-import type { SortMode, User } from "./types";
+import type { FeedMode, User } from "./types";
 
 function App() {
   // Données du serveur : elles passent par TanStack Query, jamais par useState.
@@ -17,10 +18,11 @@ function App() {
   const { data: me } = useMe();
   const createPost = useCreatePost();
   const toggleLike = useToggleLike();
+  const toggleBookmark = useToggleBookmark();
 
   // État de l'interface : reste local.
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortMode>("recent");
+  const [sort, setSort] = useState<FeedMode>("recent"); // tri ou filtre Favoris
   // Pas de route « suivre » côté serveur : les abonnements restent un état local.
   const [followedIds, setFollowedIds] = useState<string[]>([]);
 
@@ -32,7 +34,9 @@ function App() {
   );
   const search = query.trim().toLowerCase();
   // toSorted() renvoie un nouveau tableau : les données du cache ne sont jamais mutées.
+  // Le filtre Favoris est dérivé de bookmarkedByMe, renvoyé par le serveur.
   const visiblePosts = posts
+    .filter((p) => sort !== "favorites" || p.bookmarkedByMe)
     .filter((p) => p.content.toLowerCase().includes(search))
     .toSorted((a, b) =>
       sort === "popular"
@@ -48,6 +52,10 @@ function App() {
 
   function handleCreate(content: string, onSuccess: () => void) {
     createPost.mutate(content, { onSuccess });
+  }
+
+  function handleToggleBookmark(postId: string) {
+    toggleBookmark.mutate(postId);
   }
 
   function handleToggleLike(postId: string) {
@@ -90,10 +98,16 @@ function App() {
         <Feed
           posts={visiblePosts}
           onToggleLike={handleToggleLike}
+          onToggleBookmark={handleToggleBookmark}
           currentUserId={me?.id}
           emptyMessage={
             search !== "" ? (
               <p className="feed-empty__title">Aucun post ne contient « {query.trim()} »</p>
+            ) : sort === "favorites" ? (
+              <>
+                <p className="feed-empty__title">Aucun favori pour l'instant</p>
+                <p className="feed-empty__text">Cliquez sur le signet d'un post pour le retrouver ici.</p>
+              </>
             ) : undefined
           }
         />

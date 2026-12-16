@@ -11,9 +11,10 @@ interface PostCardProps {
   post: Post;
   isOwn: boolean; // post de l'utilisateur connecté : on peut le modifier et le supprimer
   onToggleLike: () => void;
+  onToggleBookmark: () => void;
 }
 
-export function PostCard({ post, isOwn, onToggleLike }: PostCardProps) {
+export function PostCard({ post, isOwn, onToggleLike, onToggleBookmark }: PostCardProps) {
   // La mutation vit dans la carte : chaque carte a son propre état (en cours, erreur).
   const deletePost = useDeletePost();
   // « En cours d'édition » n'intéresse que cette carte : état local.
@@ -35,6 +36,8 @@ export function PostCard({ post, isOwn, onToggleLike }: PostCardProps) {
         likes={post.likes}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
+        bookmarked={post.bookmarkedByMe}
+        onToggleBookmark={onToggleBookmark}
         onEdit={isOwn && !isEditing ? () => setIsEditing(true) : undefined}
         onDelete={isOwn ? () => deletePost.mutate(post.id) : undefined}
         deleting={deletePost.isPending}

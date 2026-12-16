@@ -19,4 +19,5 @@ export interface Post {
   bookmarkedByMe: boolean;
 }
 
-export type SortMode = "recent" | "popular";
+// Récents et Populaires trient le fil ; Favoris le filtre (puis trie du plus récent).
+export type FeedMode = "recent" | "popular" | "favorites";

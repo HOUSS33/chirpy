@@ -56,3 +56,13 @@
   background: transparent;
   color: var(--c-error);
 }
+
+/* Favori (jour 3) : signet plein quand aria-pressed="true" */
+.post-actions__btn--bookmark[aria-pressed="true"] {
+  color: var(--c-accent);
+}
+
+.post-actions__btn--bookmark[aria-pressed="true"] svg {
+  fill: currentColor;
+  animation: none;
+}
