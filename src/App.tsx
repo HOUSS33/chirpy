@@ -5,25 +5,33 @@ import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { SuggestionList } from "./components/SuggestionList";
-import { currentUser, users } from "./data/seed";
+import { useCreatePost } from "./hooks/useCreatePost";
+import { useMe } from "./hooks/useMe";
 import { usePosts } from "./hooks/usePosts";
-import type { SortMode } from "./types";
+import { useToggleLike } from "./hooks/useToggleLike";
+import type { SortMode, User } from "./types";
 
 function App() {
-  // Les posts viennent du backend (v1 : useEffect + fetch).
-  const { posts, loading, error } = usePosts();
+  // Données du serveur : elles passent par TanStack Query, jamais par useState.
+  const { data: posts = [], isPending, error, refetch } = usePosts();
+  const { data: me } = useMe();
+  const createPost = useCreatePost();
+  const toggleLike = useToggleLike();
+
+  // État de l'interface : reste local.
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("recent");
-  // Lu par Header, modifié par les suggestions : l'état vit dans leur ancêtre commun.
-  // On stocke des identifiants, pas des copies d'objets User.
+  // Pas de route « suivre » côté serveur : les abonnements restent un état local.
   const [followedIds, setFollowedIds] = useState<string[]>([]);
 
-  const followingCount = followedIds.length; // dérivé
-  const suggestions = users.filter((u) => u.id !== currentUser.id);
-
   // Valeurs dérivées : recalculées à chaque rendu, jamais stockées.
+  const followingCount = followedIds.length;
+  // L'API n'a pas de liste d'utilisateurs : on suggère les auteurs du fil, sauf soi-même.
+  const suggestions = [...new Map(posts.map((p) => [p.author.id, p.author])).values()].filter(
+    (u: User) => u.id !== me?.id,
+  );
   const search = query.trim().toLowerCase();
-  // toSorted() renvoie un nouveau tableau : l'état posts n'est jamais muté.
+  // toSorted() renvoie un nouveau tableau : les données du cache ne sont jamais mutées.
   const visiblePosts = posts
     .filter((p) => p.content.toLowerCase().includes(search))
     .toSorted((a, b) =>
@@ -32,18 +40,22 @@ function App() {
         : new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
 
-  // v1 : création, like et suppression modifiaient un état local qui n'existe plus.
-  // Laissés de côté : la v2 (TanStack Query) les remplace par des mutations.
-  function toggleLike(_postId: string) {}
-  function deletePost(_postId: string) {}
-
   function toggleFollow(userId: string) {
     setFollowedIds((prev) =>
       prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
     );
   }
 
-  function handleCreate(_content: string) {}
+  function handleCreate(content: string, onSuccess: () => void) {
+    createPost.mutate(content, { onSuccess });
+  }
+
+  function handleToggleLike(postId: string) {
+    toggleLike.mutate(postId);
+  }
+
+  // Suppression : partie 4 (E1).
+  function handleDelete(_postId: string) {}
 
   return (
     <Layout
@@ -56,20 +68,33 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
+      <NewPostForm
+        onCreate={handleCreate}
+        pending={createPost.isPending}
+        serverError={createPost.error?.message ?? null}
+      />
       <FeedToolbar query={query} onQueryChange={setQuery} sort={sort} onSortChange={setSort} />
-      {loading ? (
-        <p className="feed-status" role="status">Chargement…</p>
-      ) : error ? (
-        <p className="feed-status feed-status--error" role="alert">
-          Erreur : {error.message}
+      {isPending ? (
+        <p className="feed-status" role="status">
+          Chargement…
         </p>
+      ) : error ? (
+        <div className="feed-status feed-status--error" role="alert">
+          <p>Erreur : {error.message}</p>
+          <button
+            type="button"
+            className="btn btn--outline btn--sm feed-status__retry"
+            onClick={() => refetch()}
+          >
+            Réessayer
+          </button>
+        </div>
       ) : (
         <Feed
           posts={visiblePosts}
-          onToggleLike={toggleLike}
-          currentUserId={currentUser.id}
-          onDelete={deletePost}
+          onToggleLike={handleToggleLike}
+          currentUserId={me?.id}
+          onDelete={handleDelete}
           emptyMessage={
             search !== "" ? (
               <p className="feed-empty__title">Aucun post ne contient « {query.trim()} »</p>

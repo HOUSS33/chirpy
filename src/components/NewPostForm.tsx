@@ -5,29 +5,35 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  // onSuccess est appelé quand le serveur a enregistré le post : on vide alors le champ.
+  onCreate: (content: string, onSuccess: () => void) => void;
+  pending?: boolean; // création en cours côté serveur
+  serverError?: string | null; // message renvoyé par le backend
 }
 
 // Formulaire contrôlé : on affiche un compteur pendant la saisie.
 // Il possède content et error ; les posts appartiennent au parent.
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({ onCreate, pending = false, serverError = null }: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
+  const shownError = error ?? serverError; // erreur locale (Zod) d'abord, puis celle du serveur
   const remaining = MAX_POST_LENGTH - content.length; // dérivé : pas d'état
   const counterClass =
     remaining < 0 ? "is-over" : remaining < 20 ? "is-warning" : "";
 
   // Logique de publication partagée par le bouton et le raccourci clavier.
   function submit() {
+    if (pending) return; // pas de double envoi pendant la requête
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Erreur");
       return;
     }
-    onCreate(res.data.content); // texte nettoyé par .trim()
-    setContent("");
     setError(null);
+    // Texte nettoyé par .trim(). On ne vide le champ qu'en cas de succès :
+    // si le serveur refuse, l'utilisateur garde son texte.
+    onCreate(res.data.content, () => setContent(""));
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -50,7 +56,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         label="Votre message"
         hideLabel
         hint={`${MAX_POST_LENGTH} caractères maximum · Ctrl + Entrée pour publier`}
-        error={error}
+        error={shownError}
       >
         <textarea
           id="new-post"
@@ -62,14 +68,14 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
             setError(null); // l'utilisateur recommence à taper
           }}
           onKeyDown={handleKeyDown}
-          aria-invalid={error !== null}
-          aria-describedby={error !== null ? "new-post-error" : "new-post-hint"}
+          aria-invalid={shownError !== null}
+          aria-describedby={shownError !== null ? "new-post-error" : "new-post-hint"}
         />
       </Field>
       <div className="post-form__footer">
         <span className={`post-form__counter ${counterClass}`}>{remaining}</span>
-        <button type="submit" className="btn btn--primary" disabled={content.trim() === ""}>
-          Poster
+        <button type="submit" className="btn btn--primary" disabled={content.trim() === "" || pending}>
+          {pending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>

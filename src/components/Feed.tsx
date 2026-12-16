@@ -6,7 +6,7 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   onToggleLike: (postId: string) => void;
-  currentUserId: string;
+  currentUserId?: string; // undefined tant que /auth/me n'a pas répondu
   onDelete: (postId: string) => void;
   emptyMessage?: ReactNode; // message personnalisé (ex. aucun résultat de recherche)
 }
