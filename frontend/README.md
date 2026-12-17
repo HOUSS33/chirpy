@@ -87,3 +87,4 @@ Quatre pages (`/feed`, `/login`, `/register`, `/profile/:username`) et une vraie
 - Bonus 2 : `NavLink` dans l'en-tête, classe `active` stylée.
 - Bonus 3 : `NotFoundPage` sur `path="*"`.
 - Correctif : `apiFetch` lève une `ApiError` qui garde le code HTTP. Au montage, le token n'est effacé que sur un vrai 401 : une erreur réseau (page quittée pendant `/auth/me`, backend arrêté) ne déconnecte plus l'utilisateur.
+- Persistance : le backend stocke tout dans SQLite (`backend/data/chirpy.db`, via `node:sqlite`) au lieu de la mémoire. Les identifiants survivent aux redémarrages, donc la session aussi. Détails dans `backend/README.md`.
