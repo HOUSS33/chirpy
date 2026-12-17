@@ -3,7 +3,7 @@
 Backend Express + TypeScript du fil rouge Chirpy (cours React JS — M2 MBDS).
 Données en mémoire : tout repart du seed à chaque redémarrage.
 
-Basé sur le backend fourni par le cours, avec les routes dont le TP3 (partie 4) a besoin : suppression, édition et favoris.
+Copie du backend officiel du cours (version jour 3 : suppression, édition et favoris).
 
 ```bash
 npm install
@@ -32,7 +32,7 @@ Comptes du seed : `alice / alice123`, `bob / bob123`, `charlie / charlie123`.
 | PATCH | `/posts/:id` 🔒 | `{ content }` | `PostView` — auteur uniquement, sinon `403` |
 | DELETE | `/posts/:id` 🔒 | | `204` — auteur uniquement, sinon `403` |
 | POST | `/posts/:id/like` 🔒 | | `PostView` (bascule) |
-| POST | `/posts/:id/bookmark` 🔒 | | `PostView` (bascule) |
+| POST | `/posts/:id/favorite` 🔒 | | `PostView` (bascule) |
 
 ```ts
 interface PublicUser { id: string; username: string; displayName: string; bio: string; createdAt: string }
@@ -44,6 +44,6 @@ interface PostView {
   createdAt: string;
   likes: number;
   likedByMe: boolean;      // false si anonyme
-  bookmarkedByMe: boolean; // false si anonyme
+  favoritedByMe: boolean;  // false si anonyme
 }
 ```

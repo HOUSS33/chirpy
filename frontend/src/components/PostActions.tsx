@@ -5,14 +5,14 @@ interface PostActionsProps {
   likes: number;
   liked: boolean;
   onToggleLike: () => void;
-  bookmarked: boolean;
-  onToggleBookmark: () => void;
+  favorited: boolean;
+  onToggleFavorite: () => void;
   onEdit?: () => void; // fourni seulement pour les posts de l'utilisateur connecté
   onDelete?: () => void; // idem seulement pour les posts de l'utilisateur connecté
   deleting?: boolean;
 }
 
-export function PostActions({ likes, liked, onToggleLike, bookmarked, onToggleBookmark, onEdit, onDelete, deleting = false }: PostActionsProps) {
+export function PostActions({ likes, liked, onToggleLike, favorited, onToggleFavorite, onEdit, onDelete, deleting = false }: PostActionsProps) {
   return (
     <div className="post-actions">
       <button
@@ -27,10 +27,10 @@ export function PostActions({ likes, liked, onToggleLike, bookmarked, onToggleBo
       </button>
       <button
         type="button"
-        className="post-actions__btn post-actions__btn--bookmark"
-        aria-pressed={bookmarked}
-        aria-label={bookmarked ? "Retirer des favoris" : "Ajouter aux favoris"}
-        onClick={onToggleBookmark}
+        className="post-actions__btn post-actions__btn--favorite"
+        aria-pressed={favorited}
+        aria-label={favorited ? "Retirer des favoris" : "Ajouter aux favoris"}
+        onClick={onToggleFavorite}
       >
         <BookmarkIcon />
       </button>

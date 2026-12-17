@@ -58,11 +58,11 @@
 }
 
 /* Favori (jour 3) : signet plein quand aria-pressed="true" */
-.post-actions__btn--bookmark[aria-pressed="true"] {
+.post-actions__btn--favorite[aria-pressed="true"] {
   color: var(--c-accent);
 }
 
-.post-actions__btn--bookmark[aria-pressed="true"] svg {
+.post-actions__btn--favorite[aria-pressed="true"] svg {
   fill: currentColor;
   animation: none;
 }

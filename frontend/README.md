@@ -47,7 +47,7 @@ npm run lint
 
 Le fil vient du backend : créations, likes, éditions, suppressions et favoris restent après F5.
 
-**Backend.** Dans `../backend/` : le backend du cours, avec en plus les routes `DELETE /posts/:id`, `PATCH /posts/:id` et `POST /posts/:id/bookmark` (voir `backend/README.md`).
+**Backend.** Dans `../backend/` : le backend du cours, avec en plus les routes `DELETE /posts/:id`, `PATCH /posts/:id` et `POST /posts/:id/favorite` (voir `backend/README.md`).
 
 ```bash
 # terminal 1
@@ -61,12 +61,12 @@ npm run dev
 
 Le backend régénère les identifiants à chaque redémarrage : après un redémarrage, refaire le login d'alice, mettre à jour `VITE_DEV_TOKEN` et relancer `npm run dev`.
 
-- Partie 1 : `src/env.d.ts`, `src/api/client.ts` (seul `fetch` du projet), types alignés sur l'API (`author` objet, `likedByMe`, `bookmarkedByMe` ; plus d'image ni de commentaires).
+- Partie 1 : `src/env.d.ts`, `src/api/client.ts` (seul `fetch` du projet), types alignés sur l'API (`author` objet, `likedByMe`, `favoritedByMe` ; plus d'image ni de commentaires).
 - Partie 2 : `usePosts` v1 avec `useEffect`, `AbortController` et gestion de l'`AbortError` (commit dédié).
 - Partie 3 : TanStack Query — `usePosts`, `useMe` (remplace `currentUser` du seed), `useCreatePost`, `useToggleLike`. Bouton « Envoi… » pendant la création, erreur serveur dans le `Field`, bouton « Réessayer » si le fil ne charge pas. `seed.ts` supprimé.
 - E1 `useDeletePost` : bouton seulement sur ses posts, erreur affichée sur la carte (403, 404…).
 - E2 `useUpdatePost` + `PostEditor` : édition locale à la carte, textarea contrôlée, `PostSchema`, « Annuler » sans appel serveur.
-- E3 `useToggleBookmark` : signet avec `aria-pressed`, filtre « Favoris » dérivé de `bookmarkedByMe`.
+- E3 `useToggleFavorite` : signet avec `aria-pressed`, filtre « Favoris » dérivé de `favoritedByMe`.
 - Bonus 1 : like optimiste (`onMutate` / `onError` / `onSettled`).
 - Bonus 3 : `src/api/auth.ts` lit le token dans `localStorage` (`chirpy.token`), avec repli sur `VITE_DEV_TOKEN`.
 - Les suggestions « Qui suivre » sont les auteurs du fil (l'API n'a pas de liste d'utilisateurs) ; les abonnements restent un état local (pas de route côté serveur).

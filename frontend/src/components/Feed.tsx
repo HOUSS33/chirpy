@@ -6,12 +6,12 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   onToggleLike: (postId: string) => void;
-  onToggleBookmark: (postId: string) => void;
+  onToggleFavorite: (postId: string) => void;
   currentUserId?: string; // undefined tant que /auth/me n'a pas répondu
   emptyMessage?: ReactNode; // message personnalisé (ex. aucun résultat de recherche)
 }
 
-export function Feed({ posts, onToggleLike, onToggleBookmark, currentUserId, emptyMessage }: FeedProps) {
+export function Feed({ posts, onToggleLike, onToggleFavorite, currentUserId, emptyMessage }: FeedProps) {
   // Return anticipé : le cas particulier d'abord.
   if (posts.length === 0) {
     return (
@@ -36,7 +36,7 @@ export function Feed({ posts, onToggleLike, onToggleBookmark, currentUserId, emp
           // Rendu conditionnel : « Supprimer » seulement sur ses propres posts.
           isOwn={post.author.id === currentUserId}
           onToggleLike={() => onToggleLike(post.id)}
-          onToggleBookmark={() => onToggleBookmark(post.id)}
+          onToggleFavorite={() => onToggleFavorite(post.id)}
         />
       ))}
     </section>

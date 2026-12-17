@@ -16,7 +16,7 @@ export interface Post {
   createdAt: string; // ISO 8601
   likes: number;
   likedByMe: boolean;
-  bookmarkedByMe: boolean;
+  favoritedByMe: boolean;
 }
 
 // Récents et Populaires trient le fil ; Favoris le filtre (puis trie du plus récent).

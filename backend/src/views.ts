@@ -18,6 +18,6 @@ export function toPostView(post: Post, author: User, currentUserId: string | und
     createdAt: post.createdAt,
     likes: post.likedBy.length,
     likedByMe: currentUserId !== undefined && post.likedBy.includes(currentUserId),
-    bookmarkedByMe: currentUserId !== undefined && post.bookmarkedBy.includes(currentUserId),
+    favoritedByMe: currentUserId !== undefined && post.favoritedBy.includes(currentUserId),
   };
 }

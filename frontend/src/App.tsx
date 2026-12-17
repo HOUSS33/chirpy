@@ -8,7 +8,7 @@ import { SuggestionList } from "./components/SuggestionList";
 import { useCreatePost } from "./hooks/useCreatePost";
 import { useMe } from "./hooks/useMe";
 import { usePosts } from "./hooks/usePosts";
-import { useToggleBookmark } from "./hooks/useToggleBookmark";
+import { useToggleFavorite } from "./hooks/useToggleFavorite";
 import { useToggleLike } from "./hooks/useToggleLike";
 import type { FeedMode, User } from "./types";
 
@@ -18,7 +18,7 @@ function App() {
   const { data: me } = useMe();
   const createPost = useCreatePost();
   const toggleLike = useToggleLike();
-  const toggleBookmark = useToggleBookmark();
+  const toggleFavorite = useToggleFavorite();
 
   // État de l'interface : reste local.
   const [query, setQuery] = useState("");
@@ -34,9 +34,9 @@ function App() {
   );
   const search = query.trim().toLowerCase();
   // toSorted() renvoie un nouveau tableau : les données du cache ne sont jamais mutées.
-  // Le filtre Favoris est dérivé de bookmarkedByMe, renvoyé par le serveur.
+  // Le filtre Favoris est dérivé de favoritedByMe, renvoyé par le serveur.
   const visiblePosts = posts
-    .filter((p) => sort !== "favorites" || p.bookmarkedByMe)
+    .filter((p) => sort !== "favorites" || p.favoritedByMe)
     .filter((p) => p.content.toLowerCase().includes(search))
     .toSorted((a, b) =>
       sort === "popular"
@@ -54,8 +54,8 @@ function App() {
     createPost.mutate(content, { onSuccess });
   }
 
-  function handleToggleBookmark(postId: string) {
-    toggleBookmark.mutate(postId);
+  function handleToggleFavorite(postId: string) {
+    toggleFavorite.mutate(postId);
   }
 
   function handleToggleLike(postId: string) {
@@ -98,7 +98,7 @@ function App() {
         <Feed
           posts={visiblePosts}
           onToggleLike={handleToggleLike}
-          onToggleBookmark={handleToggleBookmark}
+          onToggleFavorite={handleToggleFavorite}
           currentUserId={me?.id}
           emptyMessage={
             search !== "" ? (
