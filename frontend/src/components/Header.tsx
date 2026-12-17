@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
@@ -15,18 +15,27 @@ export function Header() {
       <nav className="header__nav">
         {user ? (
           <>
-            <Link to={`/profile/${user.username}`} className="header__link">
+            {/* NavLink pose la classe active sur le lien de la page courante. */}
+            <NavLink to="/feed" className="header__link">
+              Fil
+            </NavLink>
+            <NavLink to={`/profile/${user.username}`} className="header__link">
               @{user.username}
-            </Link>
+            </NavLink>
             {/* Pas de navigate : l'état passe à anon, ProtectedRoute renvoie vers /login. */}
             <button type="button" className="btn btn--outline btn--sm" onClick={logout}>
               Déconnexion
             </button>
           </>
         ) : (
-          <Link to="/login" className="header__link">
-            Connexion
-          </Link>
+          <>
+            <NavLink to="/login" className="header__link">
+              Connexion
+            </NavLink>
+            <NavLink to="/register" className="header__link">
+              Inscription
+            </NavLink>
+          </>
         )}
       </nav>
     </div>

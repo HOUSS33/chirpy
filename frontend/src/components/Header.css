@@ -43,3 +43,11 @@
 .header__link:hover {
   color: var(--c-primary);
 }
+
+/* Bonus 2 : lien de la page courante */
+.header__link.active {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
