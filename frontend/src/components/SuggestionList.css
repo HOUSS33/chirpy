@@ -42,6 +42,7 @@
 .user-row__name {
   font-weight: 500;
   font-size: 15px;
+  color: var(--c-text); /* lien vers le profil (jour 4) */
 }
 
 .user-row__handle {
