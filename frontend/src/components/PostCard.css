@@ -38,6 +38,7 @@
 
 .post-card__name {
   font-weight: 500;
+  color: var(--c-text); /* lien vers le profil (jour 4) */
 }
 
 .post-card__sub {
