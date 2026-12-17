@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
-import { store } from "../data/store.js";
+import { findUserById, findUserByUsername, insertUser } from "../data/repo.js";
 import { optionalAuth, requireAuth, signToken } from "../middleware/auth.js";
 import { toPublicUser } from "../views.js";
 
@@ -34,7 +34,7 @@ router.post("/register", (req, res) => {
     return;
   }
   const { username, password, displayName } = parsed.data;
-  if (store.usersByUsername.has(username.toLowerCase())) {
+  if (findUserByUsername(username)) {
     res.status(409).json({ error: "Nom d'utilisateur déjà pris" });
     return;
   }
@@ -46,8 +46,7 @@ router.post("/register", (req, res) => {
     bio: "",
     createdAt: new Date().toISOString(),
   };
-  store.users.set(user.id, user);
-  store.usersByUsername.set(user.username, user.id);
+  insertUser(user);
   const token = signToken({ sub: user.id, username: user.username });
   res.status(201).json({ token, user: toPublicUser(user) });
 });
@@ -59,8 +58,7 @@ router.post("/login", (req, res) => {
     return;
   }
   const { username, password } = parsed.data;
-  const userId = store.usersByUsername.get(username.toLowerCase());
-  const user = userId ? store.users.get(userId) : undefined;
+  const user = findUserByUsername(username);
   if (!user || user.passwordHash !== hash(password)) {
     res.status(401).json({ error: "Identifiants invalides" });
     return;
@@ -70,7 +68,7 @@ router.post("/login", (req, res) => {
 });
 
 router.get("/me", optionalAuth, requireAuth, (req, res) => {
-  const user = store.users.get(req.auth!.sub);
+  const user = findUserById(req.auth!.sub);
   if (!user) {
     res.status(401).json({ error: "Utilisateur introuvable" });
     return;

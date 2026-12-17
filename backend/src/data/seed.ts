@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
-import type { Post, User } from "../types.js";
-import { store } from "./store.js";
+import type { User } from "../types.js";
+import { transaction } from "./db.js";
+import { addLike, countUsers, insertPost, insertUser } from "./repo.js";
 
 function hash(password: string): string {
   return crypto.createHash("sha256").update(password).digest("hex");
@@ -23,10 +24,21 @@ function daysAgo(n: number): string {
   return d.toISOString();
 }
 
+interface SeedPost {
+  authorId: string;
+  content: string;
+  createdAt: string;
+  likedBy: string[];
+}
+
+// Remplit une base vide. Une base qui a déjà des utilisateurs est laissée telle quelle :
+// c'est ce qui rend les données persistantes d'un redémarrage à l'autre.
 export function seed(): void {
-  store.users.clear();
-  store.usersByUsername.clear();
-  store.posts.clear();
+  if (countUsers() > 0) {
+    // eslint-disable-next-line no-console
+    console.log("[seed] base existante conservée.");
+    return;
+  }
 
   const alice = makeUser("alice", "alice123", "Alice Martin", "Dev front-end. Curieuse de tout.");
   const bob = makeUser("bob", "bob123", "Bob Durand", "Back-end Java. Fan de concurrence.");
@@ -37,12 +49,7 @@ export function seed(): void {
     "Data scientist. Le tableur est mon ami.",
   );
 
-  for (const u of [alice, bob, charlie]) {
-    store.users.set(u.id, u);
-    store.usersByUsername.set(u.username, u.id);
-  }
-
-  const posts: Array<Omit<Post, "id" | "favoritedBy">> = [
+  const posts: SeedPost[] = [
     {
       authorId: alice.id,
       content: "Premier post sur Chirpy ! 🎉",
@@ -135,11 +142,16 @@ export function seed(): void {
     },
   ];
 
-  for (const p of posts) {
-    const id = crypto.randomUUID();
-    store.posts.set(id, { id, ...p, favoritedBy: [] });
-  }
+  // Une seule transaction : la base est remplie entièrement ou pas du tout.
+  transaction(() => {
+    for (const u of [alice, bob, charlie]) insertUser(u);
+    for (const p of posts) {
+      const id = crypto.randomUUID();
+      insertPost(id, p.authorId, p.content, p.createdAt);
+      for (const userId of p.likedBy) addLike(userId, id);
+    }
+  });
 
   // eslint-disable-next-line no-console
-  console.log(`[seed] ${store.users.size} users, ${store.posts.size} posts chargés.`);
+  console.log(`[seed] base vide remplie : 3 utilisateurs, ${posts.length} posts.`);
 }

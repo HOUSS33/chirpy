@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import { DB_PATH } from "./data/db.js";
 import { seed } from "./data/seed.js";
 import { artificialDelay } from "./middleware/delay.js";
 import authRoutes from "./routes/auth.js";
@@ -37,6 +38,8 @@ seed();
 app.listen(PORT, () => {
   // eslint-disable-next-line no-console
   console.log(`Chirpy backend prêt sur http://localhost:${PORT}`);
+  // eslint-disable-next-line no-console
+  console.log(`  Base SQLite : ${DB_PATH}`);
   if (Number(process.env.DELAY_MS ?? 0) > 0) {
     // eslint-disable-next-line no-console
     console.log(`  Latence artificielle : ${process.env.DELAY_MS} ms`);

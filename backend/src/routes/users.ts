@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { store } from "../data/store.js";
+import { findUserById } from "../data/repo.js";
 import { toPublicUser } from "../views.js";
 
 const router = Router();
 
 router.get("/:id", (req, res) => {
-  const user = store.users.get(req.params.id);
+  const user = findUserById(req.params.id);
   if (!user) {
     res.status(404).json({ error: "Utilisateur introuvable" });
     return;

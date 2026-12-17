@@ -15,15 +15,6 @@ export interface PublicUser {
   createdAt: string;
 }
 
-export interface Post {
-  id: string;
-  authorId: string;
-  content: string;
-  createdAt: string;
-  likedBy: string[];
-  favoritedBy: string[]; // jour 3 : favoris
-}
-
 export interface PostView {
   id: string;
   author: PublicUser;
@@ -31,7 +22,7 @@ export interface PostView {
   createdAt: string;
   likes: number;
   likedByMe: boolean;
-  favoritedByMe: boolean; // jour 3 : favoris
+  favoritedByMe: boolean;
 }
 
 export interface AuthPayload {
