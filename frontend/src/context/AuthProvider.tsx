@@ -44,6 +44,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => ctrl.abort();
   }, []);
 
+  // Bonus 1 : apiFetch signale un 401 pendant la session → on repasse en anon.
+  useEffect(() => {
+    function handleLogout() {
+      localStorage.removeItem(TOKEN_KEY);
+      queryClient.clear();
+      dispatch({ type: "logout" });
+    }
+    window.addEventListener("chirpy:logout", handleLogout);
+    return () => window.removeEventListener("chirpy:logout", handleLogout); // cleanup
+  }, [queryClient]);
+
   // login et register font la même chose une fois la réponse reçue.
   async function authenticate(path: string, body: object) {
     // Pas de test de res.ok : apiFetch lève déjà l'erreur avec le message du serveur.

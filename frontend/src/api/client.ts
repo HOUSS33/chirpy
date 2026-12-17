@@ -14,6 +14,12 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
   });
   // fetch ne lève pas d'erreur sur un 404 ou un 500 : on le fait ici, une fois pour toutes.
   if (!res.ok) {
+    // Bonus 1 : token refusé en cours de session (expiré, backend redémarré).
+    // apiFetch ne connaît pas React : il signale, AuthProvider écoute.
+    // Sans token envoyé (mauvais mot de passe au login), un 401 n'est pas une déconnexion.
+    if (res.status === 401 && token) {
+      window.dispatchEvent(new Event("chirpy:logout"));
+    }
     const body: { error?: string } = await res.json().catch(() => ({}));
     throw new Error(body.error ?? `HTTP ${res.status}`);
   }
