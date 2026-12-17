@@ -1,7 +1,7 @@
 import { useEffect, useReducer } from "react";
 import type { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { apiFetch, TOKEN_KEY } from "../api/client";
+import { ApiError, apiFetch, TOKEN_KEY } from "../api/client";
 import type { User } from "../types";
 import { AuthContext } from "./AuthContext";
 import type { AuthAction, AuthState } from "./AuthContext";
@@ -38,7 +38,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then((user: User) => dispatch({ type: "login", user }))
       .catch((err: Error) => {
         if (err.name === "AbortError") return;
-        localStorage.removeItem(TOKEN_KEY); // token refusé ou expiré
+        // On n'efface le token que si le serveur l'a refusé (401). Une erreur réseau
+        // (backend arrêté, page quittée pendant la requête) ne dit rien du token :
+        // l'effacer déconnecterait l'utilisateur à tort. Le prochain F5 réessaiera.
+        if (err instanceof ApiError && err.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+        }
         dispatch({ type: "logout" });
       });
     return () => ctrl.abort();

@@ -1,6 +1,18 @@
 const API_URL = import.meta.env.VITE_API_URL;
 export const TOKEN_KEY = "chirpy.token";
 
+// Erreur renvoyée par le serveur : on garde le code HTTP pour distinguer
+// un token refusé (401) d'une simple panne réseau (TypeError de fetch).
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 // Le seul endroit du code qui appelle fetch.
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const token = localStorage.getItem(TOKEN_KEY); // lu à chaque appel, pas une fois au chargement
@@ -21,7 +33,7 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
       window.dispatchEvent(new Event("chirpy:logout"));
     }
     const body: { error?: string } = await res.json().catch(() => ({}));
-    throw new Error(body.error ?? `HTTP ${res.status}`);
+    throw new ApiError(res.status, body.error ?? `HTTP ${res.status}`);
   }
   return res;
 }
