@@ -208,3 +208,19 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Liens (jour 4 : navigation entre pages) */
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

@@ -1,0 +1,52 @@
+/* Pages de connexion et d'inscription */
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-card__title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.auth-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth-card__input {
+  width: 100%;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.auth-card__input:focus {
+  border-color: var(--c-accent);
+}
+
+.auth-card__input[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.auth-card__error {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-error) 10%, transparent);
+  color: var(--c-error);
+  font-size: 14px;
+}
+
+.auth-card__switch {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}

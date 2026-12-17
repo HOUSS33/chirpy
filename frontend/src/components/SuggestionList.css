@@ -48,3 +48,9 @@
   font-size: 14px;
   color: var(--c-text-muted);
 }
+
+.suggestions__count {
+  margin-top: calc(-1 * var(--space-2));
+  font-size: 13px;
+  color: var(--c-text-muted);
+}

@@ -52,3 +52,18 @@
     position: static;
   }
 }
+
+/* Pages sans barre latérale (connexion, inscription, profil) :
+   l'en-tête garde sa largeur, le contenu est centré. */
+.layout--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+}
+
+.layout--single .layout__main {
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+}
