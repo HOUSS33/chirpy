@@ -18,6 +18,7 @@ npm run lint
 | `tp1` | TP Jour 1 : JSX, composants, props — exercices A1 à A7, fil statique, C1 à C6 |
 | `tp2` | TP Jour 2 : état, événements, listes et formulaires — exercices 2.1 à 2.9, like, nouveau post, C1 à C6 |
 | `tp3` | TP Jour 3 : branchement au backend — `useEffect` puis TanStack Query, E1 à E3, bonus |
+| `tp4` | TP Jour 4 : pages et authentification — React Router, `AuthProvider`, routes protégées, E1 à E3, bonus |
 
 ## TP1 — ce qui est fait
 
@@ -70,3 +71,19 @@ Le backend régénère les identifiants à chaque redémarrage : après un redé
 - Bonus 1 : like optimiste (`onMutate` / `onError` / `onSettled`).
 - Bonus 3 : `src/api/auth.ts` lit le token dans `localStorage` (`chirpy.token`), avec repli sur `VITE_DEV_TOKEN`.
 - Les suggestions « Qui suivre » sont les auteurs du fil (l'API n'a pas de liste d'utilisateurs) ; les abonnements restent un état local (pas de route côté serveur).
+
+## TP4 — ce qui est fait
+
+Quatre pages (`/feed`, `/login`, `/register`, `/profile/:username`) et une vraie connexion : plus de token copié à la main, et on reste connecté après F5. `VITE_DEV_TOKEN` a disparu, seul `VITE_API_URL` reste dans `.env.local`.
+
+- Backend aligné sur la version officielle du jour 3 : route `/posts/:id/favorite` et champ `favoritedByMe` (le front a suivi : `useToggleFavorite`).
+- Partie 1 : `react-router` (v8, tous les imports viennent de `react-router`), `apiFetch` relit le token dans `localStorage` (`chirpy.token`) à chaque appel.
+- Partie 2 : `context/AuthContext.ts` (types, contexte, `useAuth`) et `context/AuthProvider.tsx` (`useReducer` à trois états `loading` / `anon` / `authed`, vérification de `/auth/me` au montage, `login` et `register` via une seule fonction `authenticate`, `queryClient.clear()` à chaque changement d'utilisateur).
+- Partie 3 : `App.tsx` devient le routeur, l'ancien `App` devient `pages/FeedPage.tsx`, `ProtectedRoute` (avec `state.from` et `replace`), `LoginPage`, `Header` qui lit `useAuth()`, `Layout` avec `sidebar` optionnel. `useMe` supprimé. Le compteur « Vous suivez N comptes » est passé dans « Qui suivre ».
+- E1 `RegisterPage` : schéma Zod `schemas/auth.ts` calqué sur le backend, une erreur sous chaque champ, erreur serveur affichée (409 « Nom d'utilisateur déjà pris »), connexion et arrivée sur `/feed`.
+- E2 `ProfilePage` : `useParams`, posts filtrés par `author.username` depuis la query `["posts"]`, nombre de posts et likes reçus dérivés, profil sans post géré. Le nom dans `PostHeader` mène au profil. Un post créé depuis le fil apparaît sur le profil sans recharger, car les deux pages lisent la même query `["posts"]` et sa mise en cache est partagée.
+- E3 `GuestRoute` : un utilisateur connecté qui ouvre `/login` ou `/register` repart vers le fil (ou vers `from`). Les noms de « Qui suivre » mènent aux profils.
+- Bonus 1 : sur un 401 avec token, `apiFetch` émet `chirpy:logout`, `AuthProvider` l'écoute (avec cleanup) et repasse en `anon`.
+- Bonus 2 : `NavLink` dans l'en-tête, classe `active` stylée.
+- Bonus 3 : `NotFoundPage` sur `path="*"`.
+- Correctif : `apiFetch` lève une `ApiError` qui garde le code HTTP. Au montage, le token n'est effacé que sur un vrai 401 : une erreur réseau (page quittée pendant `/auth/me`, backend arrêté) ne déconnecte plus l'utilisateur.
