@@ -5,4 +5,4 @@ dist/
 !.env.example
 
 # Base SQLite locale (recréée au premier lancement)
-data/
+/data/
